@@ -6,7 +6,13 @@
 
 Code and data to reproduce the model and the annual 30 m maps of KITRAL fuel models for the Maule, Ñuble and Biobío regions (Chile), 2019–2026.
 
+## Framework
+
+The maps are produced in two stages. In **Stage 1**, gradient boosting base learners (XGBoost, LightGBM, CatBoost) trained with the 2021 reference polygons are combined by a meta-learner (Meta-ExtraTrees), which is applied to the annual Sentinel-1/2 and topographic data cubes to predict, for each pixel and year (2019–2026), the KITRAL class and its confidence (margin between the two most probable classes). In **Stage 2**, transition rules flag implausible year-to-year changes, and the least confident predictions are corrected, giving a temporally consistent series of annual maps.
+
 ![Two-stage framework for annual KITRAL fuel mapping](docs/framework.png)
+
+*Two-stage framework. Steps 1–3: probabilistic classification; steps 4–5: temporal correction. Maps and pixel series are schematic.*
 
 ## Workflow
 
@@ -59,7 +65,7 @@ Scripts 11–16 are computationally heavy. The folder `slurm/` contains optional
 
 | File | Description |
 |---|---|
-| `rpc_kitral_fuels_2021.gpkg` | Field reference polygons of KITRAL fuel models (2021), collected by the Red de Prevención Comunitaria (RPC). Available in the Zenodo record; place it in the working directory before running step 02. |
+| `rpc_kitral_fuels_2021.gpkg` | KITRAL reference polygons, delineated and field-verified in 2021 by the Red de Prevención Comunitaria (RPC; https://www.reddeprevencioncomunitaria.cl/). Available in the Zenodo record; place it in the working directory before running step 02. Users of these data must credit the RPC. |
 | `kitral_lookup_table.csv` | KITRAL class codes and map values (`grid_value`). |
 | `transition_matrix_31x31.csv` | Transition type (I, P, G, X, S) between each pair of modelled classes (Table S4). |
 
@@ -79,4 +85,4 @@ The annual maps (2019–2026, 30 m, UTM 18S, EPSG:32718) are in the Zenodo recor
 
 ## Acknowledgments
 
-Reference data were collected by the Red de Prevención Comunitaria (RPC). This work was carried out within project PINC230018.
+We thank the Red de Prevención Comunitaria (RPC) for providing the reference data, and acknowledge support from ANID (Chile) through project PINC230018.
