@@ -1,10 +1,10 @@
-# Annual KITRAL fuel maps for Maule, Ñuble and Biobío (Chile), 2019–2026
+# Annual KITRAL fuel maps for Maule, Ñuble and Biobío (Chile) <img src="docs/logo.png" align="right" width="130"/>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578973.svg)](https://doi.org/10.5281/zenodo.25578973)
 [![Code license: MIT](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
 [![Data license: CC BY 4.0](https://img.shields.io/badge/data%20license-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-Code and data to reproduce the model and the annual 30 m maps of KITRAL fuel models for the Maule, Ñuble and Biobío regions (Chile), 2019–2026.
+Code and data to reproduce the model and the annual 30 m maps of KITRAL fuel models for the Maule, Ñuble and Biobío regions (Chile). The current version (v1.0) covers 2019–2026.
 
 ## Framework
 
@@ -82,6 +82,9 @@ The annual maps (2019–2026, 30 m, UTM 18S, EPSG:32718) are in the Zenodo recor
 
 - Code: MIT (`LICENSE`).
 - Reference data and maps: CC BY 4.0.
+
+> [!IMPORTANT]
+> **Use of the reference data.** The KITRAL reference polygons (`rpc_kitral_fuels_2021.gpkg`) were delineated and field-verified by the **Red de Prevención Comunitaria (RPC)**. Any use of these data must credit the RPC (https://www.reddeprevencioncomunitaria.cl/).
 
 ## Acknowledgments
 
