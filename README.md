@@ -66,7 +66,8 @@ Scripts 11–16 are computationally heavy. The folder `slurm/` contains optional
 | File | Description |
 |---|---|
 | `rpc_kitral_fuels_2021.gpkg` | KITRAL reference polygons, delineated and field-verified in 2021 by the Red de Prevención Comunitaria (RPC; https://www.reddeprevencioncomunitaria.cl/). Available in the Zenodo record; place it in the working directory before running step 02. Users of these data must credit the RPC. |
-| `kitral_lookup_table.csv` | KITRAL class codes and map values (`grid_value`). |
+| `kitral_lookup_table.csv` | KITRAL class codes and map values (`grid_value`), used by the code. |
+| `kitral_legend.csv` | Map legend: pixel value, KITRAL code, class and group. |
 | `transition_matrix_31x31.csv` | Transition type (I, P, G, X, S) between each pair of modelled classes (Table S4). |
 
 Not included:
@@ -76,7 +77,42 @@ Not included:
 
 ## Maps
 
-The annual maps (2019–2026, 30 m, UTM 18S, EPSG:32718) are in the Zenodo record (`kitral_annual_fuel_maps_v1.zip`): `Maps_Final_<year>/KITRAL_<Region>_<year>.tif`. Pixel values follow `grid_value` in `kitral_lookup_table.csv` (PCH1 = 1 … SV03 = 34; BN02 = 15).
+The annual maps (2019–2026, 30 m, UTM 18S, EPSG:32718) are in the Zenodo record (`kitral_annual_fuel_maps_v1.zip`): `Maps_Final_<year>/KITRAL_<Region>_<year>.tif`. Pixel values are the KITRAL classes below (also in `kitral_legend.csv`); 65535 = no data.
+
+| Value | Code | Class | Group |
+|---|---|---|---|
+| 1 | PCH1 | Dense mesomorphic grassland | Pastures and agricultural covers |
+| 2 | PCH2 | Sparse mesomorphic grassland | Pastures and agricultural covers |
+| 3 | PCH3 | Dense hydromorphic grassland | Pastures and agricultural covers |
+| 4 | PCH4 | Sparse hydromorphic grassland | Pastures and agricultural covers |
+| 5 | PCH5 | Fruit trees, vineyards and orchards | Pastures and agricultural covers |
+| 6 | MT01 | Dense mesomorphic shrubs | Native shrublands and young regeneration |
+| 7 | MT02 | Medium / sparse mesomorphic shrubs | Native shrublands and young regeneration |
+| 8 | MT03 | Dense hydromorphic shrubs | Native shrublands and young regeneration |
+| 9 | MT04 | Medium / sparse hydromorphic shrubs | Native shrublands and young regeneration |
+| 11 | MT06 | Ulex spp. spiny shrub formations | Native shrublands and young regeneration |
+| 12 | MT07 | Non-evergreen native young stands | Native shrublands and young regeneration |
+| 13 | MT08 | Evergreen native young stands | Native shrublands and young regeneration |
+| 15 | BN02 | Araucaria araucana stands (from the CONAF cadastre) | Native forest |
+| 16 | BN03 | Dense native woodland | Native forest |
+| 17 | BN04 | Medium density native woodland | Native forest |
+| 18 | BN05 | Sparse native woodland | Native forest |
+| 19 | PL01 | Conifer 0 to 3 yrs, unmanaged | Conifer plantations (Pinus radiata) |
+| 20 | PL02 | Conifer 4 to 11 yrs, unmanaged | Conifer plantations (Pinus radiata) |
+| 21 | PL03 | Conifer 12 to 17 yrs, unmanaged | Conifer plantations (Pinus radiata) |
+| 22 | PL04 | Conifer over 17 yrs, unmanaged | Conifer plantations (Pinus radiata) |
+| 23 | PL05 | Conifer 4 to 11 yrs, managed | Conifer plantations (Pinus radiata) |
+| 24 | PL06 | Conifer 12 to 17 yrs, managed | Conifer plantations (Pinus radiata) |
+| 25 | PL07 | Conifer over 17 yrs, managed | Conifer plantations (Pinus radiata) |
+| 26 | PL08 | Eucalyptus 0 to 3 yrs | Broadleaf plantations (Eucalyptus spp.) |
+| 27 | PL09 | Eucalyptus 4 to 10 yrs | Broadleaf plantations (Eucalyptus spp.) |
+| 28 | PL10 | Eucalyptus over 10 yrs | Broadleaf plantations (Eucalyptus spp.) |
+| 29 | PL11 | Broadleaf or mixed plantations | Broadleaf plantations (Eucalyptus spp.) |
+| 30 | DX01 | Clear-cut plantation slash | Harvest residues |
+| 31 | DX02 | Clear-cut native forest slash | Harvest residues |
+| 32 | SV01 | Water bodies | Non-fuel |
+| 33 | SV02 | Urban and built-up areas | Non-fuel |
+| 34 | SV03 | Bare soil and rock | Non-fuel |
 
 ## Licenses
 
